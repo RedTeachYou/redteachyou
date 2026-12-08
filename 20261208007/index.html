@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try {
+        // 開場動畫：每個瀏覽分頁只播一次；偏好減少動態則不播
+        if (!sessionStorage.getItem("red-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          d.classList.add("has-intro");
+          sessionStorage.setItem("red-intro", "1");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <title>R.E.D. R｜UX/UI 設計師與產品設計師</title>
+  <meta name="description" content="R.E.D. R，約 20 年設計經驗的 UX/UI 設計師與產品設計師，專注網站設計、使用者體驗與品牌視覺。自由接案、全職皆可。" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#faf8f4" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:title" content="R.E.D. R｜UX/UI 設計師與產品設計師" />
+  <meta property="og:description" content="把需求整理成清楚、好用、也好看的數位介面。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23b5121b'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fff'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://mir-s3-cdn-cf.behance.net" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=DM+Sans:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/motion.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <!-- 開場 -->
+  <div class="intro" aria-hidden="true">
+    <div class="intro-word"><b>R.E.D. R</b><span>UX/UI ・ Product Design</span></div>
+    <div class="intro-bar"></div>
+  </div>
+  <div class="read-progress" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span id="cursor-label">查看</span></div>
+  <div class="peek" id="peek" aria-hidden="true"><img alt="" /></div>
+
+  <!-- ============ 導覽 ============ -->
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="#top" aria-label="R.E.D. R，回到頁首">R.E.D<i>.</i> R</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單"><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+        <ul class="nav-list">
+          <li><a href="#works">Works</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a class="btn is-solid nav-cta" href="mailto:red3vincent@gmail.com?subject=%E5%90%88%E4%BD%9C%E9%82%80%E7%B4%84" data-magnetic>Email 聯絡我</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker">
+            <p class="status"><span class="status-dot" aria-hidden="true"></span><span>自由接案、全職皆可</span></p>
+            <p class="label">UX/UI ・ 產品設計 ・ 品牌視覺</p>
+          </div>
+
+          <h1 class="hero-title" data-split data-split-now>UX/UI 設計師與<em>產品設計師</em></h1>
+
+          <div class="hero-row">
+            <p class="hero-lead">從視覺設計到產品規劃，專注於網站設計與使用者體驗，把需求整理成清楚、好用、也好看的數位介面。</p>
+            <div class="hero-actions">
+              <a class="btn is-solid" href="#works" data-magnetic>查看精選作品 <span class="arrow" aria-hidden="true">↓</span></a>
+              <a class="btn" href="#about" data-magnetic>更加認識我</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="arch"><img src="images/profile.jpg" alt="R.E.D. R 的個人照片" width="360" height="360" fetchpriority="high" decoding="async" /></div>
+          <span class="arch-line" aria-hidden="true"></span>
+
+          <a class="sticker s-badge" href="#works" aria-label="前往精選作品">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" /></defs><text><textPath href="#circ" textLength="280" lengthAdjust="spacing">SELECTED WORKS ・ 精選作品 ・ 12 PROJECTS ・</textPath></text></svg>
+            <span class="core" aria-hidden="true">↓</span>
+          </a>
+          <a class="sticker s-num" href="#experience" aria-label="前往工作經歷：20 年設計經驗"><span><b>20</b><span>Years</span></span></a>
+        </div>
+      </div>
+
+      <div class="hero-rail">
+        <div class="wrap rail-head">
+          <span class="label">Selected ・ 12 Projects</span>
+          <span class="label rail-hint">左右滑動探索更多 <i aria-hidden="true"></i></span>
+        </div>
+        <ul class="rail" id="rail" role="region" aria-label="作品縮圖，可橫向捲動">
+          <li><a class="rail-card" href="https://www.behance.net/gallery/227513395/Education-Platform-20220216-Web-Design" target="_blank" rel="noopener noreferrer" draggable="false" data-cursor="查看" aria-label="Education Platform，網站設計，在 Behance 查看（另開新分頁）">
+            <div class="rt"><span class="ph" aria-hidden="true">Education Platform</span><img src="https://mir-s3-cdn-cf.behance.net/projects/404/e2caf4227513395.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg" srcset="https://mir-s3-cdn-cf.behance.net/projects/404/e2caf4227513395.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg 404w, https://mir-s3-cdn-cf.behance.net/projects/808/e2caf4227513395.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg 808w" sizes="300px" alt="Education Platform 作品縮圖" width="404" height="323" loading="eager" decoding="async" referrerpolicy="no-referrer" draggable="false" data-fallback="https://mir-s3-cdn-cf.behance.net/projects/404/e2caf4227513395.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg"></div>
+            <span class="rn">01 ・ 網站設計 ・ 2022</span>
+          </a></li>
+          <li><a class="rail-card" href="https://www.behance.net/gallery/206646801/Linda-Lin-Book-Website-20211001-Web-Design" target="_blank" rel="noopener noreferrer" draggable="false" data-cursor="查看" aria-label="Linda Lin Book Website，網站設計，在 Behance 查看（另開新分頁）">
+            <div class="rt"><span class="ph" aria-hidden="true">Linda Lin Book Website</span><img src="https://mir-s3-cdn-cf.behance.net/projects/404/42dbd5206646801.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg" srcset="https://mir-s3-cdn-cf.behance.net/projects/404/42dbd5206646801.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg 404w, https://mir-s3-cdn-cf.behance.net/projects/808/42dbd5206646801.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg 808w" sizes="300px" alt="Linda Lin Book Website 作品縮圖" width="404" height="323" loading="eager" decoding="async" referrerpolicy="no-referrer" draggable="false" data-fallback="https://mir-s3-cdn-cf.behance.net/projects/404/42dbd5206646801.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg"></div>
+            <span class="rn">02 ・ 網站設計 ・ 2021</span>
+          </a></li>
+          <li><a class="rail-card" href="https://www.behance.net/gallery/206119965/LEU-Publish-20210618-Corporate-Design" target="_blank" rel="noopener noreferrer" draggable="false" data-cursor="查看" aria-label="L.E.U. Publish，企業識別，在 Behance 查看（另開新分頁）">
+            <div class="rt"><span class="ph" aria-hidden="true">L.E.U. Publish</span><img src="https://mir-s3-cdn-cf.behance.net/projects/404/c0f890206119965.Y3JvcCw1NzUzLDQ1MDAsMTEyNSww.jpg" srcset="https://mir-s3-cdn-cf.behance.net/projects/404/c0f890206119965.Y3JvcCw1NzUzLDQ1MDAsMTEyNSww.jpg 404w, https://mir-s3-cdn-cf.behance.net/projects/808/c0f890206119965.Y3JvcCw1NzUzLDQ1MDAsMTEyNSww.jpg 808w" sizes="300px" alt="L.E.U. Publish 作品縮圖" width="404" height="323" loading="eager" decoding="async" referrerpolicy="no-referrer" draggable="false" data-fallback="https://mir-s3-cdn-cf.behance.net/projects/404/c0f890206119965.Y3JvcCw1NzUzLDQ1MDAsMTEyNSww.jpg"></div>
+            <span class="rn">03 ・ 企業識別 ・ 2021</span>
+          </a></li>
+          <li><a class="rail-card" href="https://www.behance.net/gallery/204579585/Publish-20210603-Web-Design" target="_blank" rel="noopener noreferrer" draggable="false" data-cursor="查看" aria-label="Publish，網站設計，在 Behance 查看（另開新分頁）">
+            <div class="rt"><span class="ph" aria-hidden="true">Publish</span><img src="https://mir-s3-cdn-cf.behance.net/projects/404/b7b135204579585.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg" srcset="https://mir-s3-cdn-cf.behance.net/projects/404/b7b135204579585.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg 404w, https://mir-s3-cdn-cf.behance.net/projects/808/b7b135204579585.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg 808w" sizes="300px" alt="Publish 作品縮圖" width="404" height="323" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false" data-fallback="https://mir-s3-cdn-cf.behance.net/projects/404/b7b135204579585.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg"></div>
+            <span class="rn">04 ・ 網站設計 ・ 2021</span>
+          </a></li>
+          <li><a class="rail-card" href="https://www.behance.net/gallery/204319143/Linda-Lin-DM-20210412-Visual-Design" target="_blank" rel="noopener noreferrer" draggable="false" data-cursor="查看" aria-label="Linda Lin DM，視覺設計，在 Behance 查看（另開新分頁）">
+            <div class="rt"><span class="ph" aria-hidden="true">Linda Lin DM</span><img src="https://mir-s3-cdn-cf.behance.net/projects/404/ba7bdf204319143.Y3JvcCwyNTU2LDE5OTksMCww.jpg" srcset="https://mir-s3-cdn-cf.behance.net/projects/404/ba7bdf204319143.Y3JvcCwyNTU2LDE5OTksMCww.jpg 404w, https://mir-s3-cdn-cf.behance.net/projects/808/ba7bdf204319143.Y3JvcCwyNTU2LDE5OTksMCww.jpg 808w" sizes="300px" alt="Linda Lin DM 作品縮圖" width="404" height="323" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false" data-fallback="https://mir-s3-cdn-cf.behance.net/projects/404/ba7bdf204319143.Y3JvcCwyNTU2LDE5OTksMCww.jpg"></div>
+            <span class="rn">05 ・ 視覺設計 ・ 2021</span>
+          </a></li>
+          <li><a class="rail-card" href="https://www.behance.net/gallery/203619797/Tibe-Exhibition-20210106-Exhibit-Design" target="_blank" rel="noopener noreferrer" draggable="false" data-cursor="查看" aria-label="Tibe Exhibition，展覽設計，在 Behance 查看（另開新分頁）">
+            <div class="rt"><span class="ph" aria-hidden="true">Tibe Exhibition</span><img src="https://mir-s3-cdn-cf.behance.net/projects/404/8382ff203619797.Y3JvcCwyMzgxLDE4NjIsMCww.jpg" srcset="https://mir-s3-cdn-cf.behance.net/projects/404/8382ff203619797.Y3JvcCwyMzgxLDE4NjIsMCww.jpg 404w, https://mir-s3-cdn-cf.behance.net/projects/808/8382ff203619797.Y3JvcCwyMzgxLDE4NjIsMCww.jpg 808w" sizes="300px" alt="Tibe Exhibition 作品縮圖" width="404" height="323" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false" data-fallback="https://mir-s3-cdn-cf.behance.net/projects/404/8382ff203619797.Y3JvcCwyMzgxLDE4NjIsMCww.jpg"></div>
+            <span class="rn">06 ・ 展覽設計 ・ 2021</span>
+          </a></li>
+          <li><a class="rail-card" href="https://www.behance.net/gallery/203534057/Video-Conference-Website-20200820-Web-Design" target="_blank" rel="noopener noreferrer" draggable="false" data-cursor="查看" aria-label="Video Conference Website，網站設計，在 Behance 查看（另開新分頁）">
+            <div class="rt"><span class="ph" aria-hidden="true">Video Conference Website</span><img src="https://mir-s3-cdn-cf.behance.net/projects/404/d3b7eb203534057.Y3JvcCw1NzUzLDQ1MDAsMCww.jpg" srcset="https://mir-s3-cdn-cf.behance.net/projects/404/d3b7eb203534057.Y3JvcCw1NzUzLDQ1MDAsMCww.jpg 404w, https://mir-s3-cdn-cf.behance.net/projects/808/d3b7eb203534057.Y3JvcCw1NzUzLDQ1MDAsMCww.jpg 808w" sizes="300px" alt="Video Conference Website 作品縮圖" width="404" height="323" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false" data-fallback="https://mir-s3-cdn-cf.behance.net/projects/404/d3b7eb203534057.Y3JvcCw1NzUzLDQ1MDAsMCww.jpg"></div>
+            <span class="rn">07 ・ 網站設計 ・ 2020</span>
+          </a></li>
+          <li><a class="rail-card" href="https://www.behance.net/gallery/203528075/Publish-20200519-Web-Design" target="_blank" rel="noopener noreferrer" draggable="false" data-cursor="查看" aria-label="Publish，網站設計，在 Behance 查看（另開新分頁）">
+            <div class="rt"><span class="ph" aria-hidden="true">Publish</span><img src="https://mir-s3-cdn-cf.behance.net/projects/404/6a24b3203528075.Y3JvcCw1NzUzLDQ1MDAsMCww.jpg" srcset="https://mir-s3-cdn-cf.behance.net/projects/404/6a24b3203528075.Y3JvcCw1NzUzLDQ1MDAsMCww.jpg 404w, https://mir-s3-cdn-cf.behance.net/projects/808/6a24b3203528075.Y3JvcCw1NzUzLDQ1MDAsMCww.jpg 808w" sizes="300px" alt="Publish 作品縮圖" width="404" height="323" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false" data-fallback="https://mir-s3-cdn-cf.behance.net/projects/404/6a24b3203528075.Y3JvcCw1NzUzLDQ1MDAsMCww.jpg"></div>
+            <span class="rn">08 ・ 網站設計 ・ 2020</span>
+          </a></li>
+          <li><a class="rail-card" href="https://www.behance.net/gallery/203526273/Video-Conference-Website-20200409-Web-Design" target="_blank" rel="noopener noreferrer" draggable="false" data-cursor="查看" aria-label="Video Conference Website，網站設計，在 Behance 查看（另開新分頁）">
+            <div class="rt"><span class="ph" aria-hidden="true">Video Conference Website</span><img src="https://mir-s3-cdn-cf.behance.net/projects/404/da0832203526273.Y3JvcCw1NzUzLDQ1MDAsMCww.jpg" srcset="https://mir-s3-cdn-cf.behance.net/projects/404/da0832203526273.Y3JvcCw1NzUzLDQ1MDAsMCww.jpg 404w, https://mir-s3-cdn-cf.behance.net/projects/808/da0832203526273.Y3JvcCw1NzUzLDQ1MDAsMCww.jpg 808w" sizes="300px" alt="Video Conference Website 作品縮圖" width="404" height="323" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false" data-fallback="https://mir-s3-cdn-cf.behance.net/projects/404/da0832203526273.Y3JvcCw1NzUzLDQ1MDAsMCww.jpg"></div>
+            <span class="rn">09 ・ 網站設計 ・ 2020</span>
+          </a></li>
+          <li><a class="rail-card" href="https://www.behance.net/gallery/203444009/Linda-Lin-Official-Website-20200325-Web-Design" target="_blank" rel="noopener noreferrer" draggable="false" data-cursor="查看" aria-label="Linda Lin Official Website，網站設計，在 Behance 查看（另開新分頁）">
+            <div class="rt"><span class="ph" aria-hidden="true">Linda Lin Official Website</span><img src="https://mir-s3-cdn-cf.behance.net/projects/404/f5c4eb203444009.Y3JvcCw1NzUzLDQ1MDAsMCww.jpg" srcset="https://mir-s3-cdn-cf.behance.net/projects/404/f5c4eb203444009.Y3JvcCw1NzUzLDQ1MDAsMCww.jpg 404w, https://mir-s3-cdn-cf.behance.net/projects/808/f5c4eb203444009.Y3JvcCw1NzUzLDQ1MDAsMCww.jpg 808w" sizes="300px" alt="Linda Lin Official Website 作品縮圖" width="404" height="323" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false" data-fallback="https://mir-s3-cdn-cf.behance.net/projects/404/f5c4eb203444009.Y3JvcCw1NzUzLDQ1MDAsMCww.jpg"></div>
+            <span class="rn">10 ・ 網站設計 ・ 2020</span>
+          </a></li>
+          <li><a class="rail-card" href="https://www.behance.net/gallery/203432275/Linda-Lin-Process-20200324-Visual-Design" target="_blank" rel="noopener noreferrer" draggable="false" data-cursor="查看" aria-label="Linda Lin Process，視覺設計，在 Behance 查看（另開新分頁）">
+            <div class="rt"><span class="ph" aria-hidden="true">Linda Lin Process</span><img src="https://mir-s3-cdn-cf.behance.net/projects/404/85218d203432275.Y3JvcCwzMTcwLDI0ODAsMTY0LDA.jpg" srcset="https://mir-s3-cdn-cf.behance.net/projects/404/85218d203432275.Y3JvcCwzMTcwLDI0ODAsMTY0LDA.jpg 404w, https://mir-s3-cdn-cf.behance.net/projects/808/85218d203432275.Y3JvcCwzMTcwLDI0ODAsMTY0LDA.jpg 808w" sizes="300px" alt="Linda Lin Process 作品縮圖" width="404" height="323" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false" data-fallback="https://mir-s3-cdn-cf.behance.net/projects/404/85218d203432275.Y3JvcCwzMTcwLDI0ODAsMTY0LDA.jpg"></div>
+            <span class="rn">11 ・ 視覺設計 ・ 2020</span>
+          </a></li>
+          <li><a class="rail-card" href="https://www.behance.net/gallery/202551175/Publish-20191216-Web-Design" target="_blank" rel="noopener noreferrer" draggable="false" data-cursor="查看" aria-label="Publish，網站設計，在 Behance 查看（另開新分頁）">
+            <div class="rt"><span class="ph" aria-hidden="true">Publish</span><img src="https://mir-s3-cdn-cf.behance.net/projects/404/c7916c202551175.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg" srcset="https://mir-s3-cdn-cf.behance.net/projects/404/c7916c202551175.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg 404w, https://mir-s3-cdn-cf.behance.net/projects/808/c7916c202551175.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg 808w" sizes="300px" alt="Publish 作品縮圖" width="404" height="323" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false" data-fallback="https://mir-s3-cdn-cf.behance.net/projects/404/c7916c202551175.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg"></div>
+            <span class="rn">12 ・ 網站設計 ・ 2019</span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 跑馬燈 ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="en">Design to clarify</span><span>把複雜變清楚</span><span class="en">UX / UI</span><span>產品設計</span><span class="en">Brand Identity</span><span>網站設計</span>
+        <span class="en">Design to clarify</span><span>把複雜變清楚</span><span class="en">UX / UI</span><span>產品設計</span><span class="en">Brand Identity</span><span>網站設計</span>
+      </div>
+    </div>
+
+    <!-- ============ 精選作品 ============ -->
+    <section class="section" id="works">
+      <div class="wrap">
+        <div class="works-head">
+          <header class="section-head">
+            <span class="eyebrow" data-n="01">Selected Works</span>
+            <h2 class="title" data-split>精選作品</h2>
+            <p class="lead reveal">網站、視覺、企業識別與展覽設計。點擊縮圖，前往 Behance 查看完整案例。</p>
+          </header>
+          <p class="count reveal" aria-label="共 12 件作品">12<sup>Projects</sup></p>
+        </div>
+
+        <ol class="feature-grid">
+          <li class="feature reveal" data-delay="0">
+            <a href="https://www.behance.net/gallery/227513395/Education-Platform-20220216-Web-Design" target="_blank" rel="noopener noreferrer" draggable="false" data-cursor="查看" aria-label="Education Platform，網站設計，2022.02.16，在 Behance 查看（另開新分頁）">
+              <div class="thumb clip"><span class="ph" aria-hidden="true">Education Platform</span><img src="https://mir-s3-cdn-cf.behance.net/projects/404/e2caf4227513395.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg" srcset="https://mir-s3-cdn-cf.behance.net/projects/404/e2caf4227513395.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg 404w, https://mir-s3-cdn-cf.behance.net/projects/808/e2caf4227513395.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg 808w" sizes="(max-width: 760px) 92vw, 640px" alt="Education Platform 作品縮圖" width="404" height="323" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false" data-fallback="https://mir-s3-cdn-cf.behance.net/projects/404/e2caf4227513395.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg"><span class="no" aria-hidden="true">01</span></div>
+              <div class="feature-meta label"><span>網站設計</span><span>2022.02.16</span></div>
+              <h3>Education Platform<span class="arrow" aria-hidden="true">↗</span></h3>
+            </a>
+          </li>
+          <li class="feature reveal" data-delay="120">
+            <a href="https://www.behance.net/gallery/206646801/Linda-Lin-Book-Website-20211001-Web-Design" target="_blank" rel="noopener noreferrer" draggable="false" data-cursor="查看" aria-label="Linda Lin Book Website，網站設計，2021.10.01，在 Behance 查看（另開新分頁）">
+              <div class="thumb clip"><span class="ph" aria-hidden="true">Linda Lin Book Website</span><img src="https://mir-s3-cdn-cf.behance.net/projects/404/42dbd5206646801.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg" srcset="https://mir-s3-cdn-cf.behance.net/projects/404/42dbd5206646801.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg 404w, https://mir-s3-cdn-cf.behance.net/projects/808/42dbd5206646801.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg 808w" sizes="(max-width: 760px) 92vw, 640px" alt="Linda Lin Book Website 作品縮圖" width="404" height="323" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false" data-fallback="https://mir-s3-cdn-cf.behance.net/projects/404/42dbd5206646801.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg"><span class="no" aria-hidden="true">02</span></div>
+              <div class="feature-meta label"><span>網站設計</span><span>2021.10.01</span></div>
+              <h3>Linda Lin Book Website<span class="arrow" aria-hidden="true">↗</span></h3>
+            </a>
+          </li>
+          <li class="feature reveal" data-delay="0">
+            <a href="https://www.behance.net/gallery/206119965/LEU-Publish-20210618-Corporate-Design" target="_blank" rel="noopener noreferrer" draggable="false" data-cursor="查看" aria-label="L.E.U. Publish，企業識別，2021.06.18，在 Behance 查看（另開新分頁）">
+              <div class="thumb clip"><span class="ph" aria-hidden="true">L.E.U. Publish</span><img src="https://mir-s3-cdn-cf.behance.net/projects/404/c0f890206119965.Y3JvcCw1NzUzLDQ1MDAsMTEyNSww.jpg" srcset="https://mir-s3-cdn-cf.behance.net/projects/404/c0f890206119965.Y3JvcCw1NzUzLDQ1MDAsMTEyNSww.jpg 404w, https://mir-s3-cdn-cf.behance.net/projects/808/c0f890206119965.Y3JvcCw1NzUzLDQ1MDAsMTEyNSww.jpg 808w" sizes="(max-width: 760px) 92vw, 640px" alt="L.E.U. Publish 作品縮圖" width="404" height="323" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false" data-fallback="https://mir-s3-cdn-cf.behance.net/projects/404/c0f890206119965.Y3JvcCw1NzUzLDQ1MDAsMTEyNSww.jpg"><span class="no" aria-hidden="true">03</span></div>
+              <div class="feature-meta label"><span>企業識別</span><span>2021.06.18</span></div>
+              <h3>L.E.U. Publish<span class="arrow" aria-hidden="true">↗</span></h3>
+            </a>
+          </li>
+          <li class="feature reveal" data-delay="120">
+            <a href="https://www.behance.net/gallery/204579585/Publish-20210603-Web-Design" target="_blank" rel="noopener noreferrer" draggable="false" data-cursor="查看" aria-label="Publish，網站設計，2021.06.03，在 Behance 查看（另開新分頁）">
+              <div class="thumb clip"><span class="ph" aria-hidden="true">Publish</span><img src="https://mir-s3-cdn-cf.behance.net/projects/404/b7b135204579585.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg" srcset="https://mir-s3-cdn-cf.behance.net/projects/404/b7b135204579585.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg 404w, https://mir-s3-cdn-cf.behance.net/projects/808/b7b135204579585.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg 808w" sizes="(max-width: 760px) 92vw, 640px" alt="Publish 作品縮圖" width="404" height="323" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false" data-fallback="https://mir-s3-cdn-cf.behance.net/projects/404/b7b135204579585.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg"><span class="no" aria-hidden="true">04</span></div>
+              <div class="feature-meta label"><span>網站設計</span><span>2021.06.03</span></div>
+              <h3>Publish<span class="arrow" aria-hidden="true">↗</span></h3>
+            </a>
+          </li>
+          <li class="feature reveal" data-delay="0">
+            <a href="https://www.behance.net/gallery/204319143/Linda-Lin-DM-20210412-Visual-Design" target="_blank" rel="noopener noreferrer" draggable="false" data-cursor="查看" aria-label="Linda Lin DM，視覺設計，2021.04.12，在 Behance 查看（另開新分頁）">
+              <div class="thumb clip"><span class="ph" aria-hidden="true">Linda Lin DM</span><img src="https://mir-s3-cdn-cf.behance.net/projects/404/ba7bdf204319143.Y3JvcCwyNTU2LDE5OTksMCww.jpg" srcset="https://mir-s3-cdn-cf.behance.net/projects/404/ba7bdf204319143.Y3JvcCwyNTU2LDE5OTksMCww.jpg 404w, https://mir-s3-cdn-cf.behance.net/projects/808/ba7bdf204319143.Y3JvcCwyNTU2LDE5OTksMCww.jpg 808w" sizes="(max-width: 760px) 92vw, 640px" alt="Linda Lin DM 作品縮圖" width="404" height="323" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false" data-fallback="https://mir-s3-cdn-cf.behance.net/projects/404/ba7bdf204319143.Y3JvcCwyNTU2LDE5OTksMCww.jpg"><span class="no" aria-hidden="true">05</span></div>
+              <div class="feature-meta label"><span>視覺設計</span><span>2021.04.12</span></div>
+              <h3>Linda Lin DM<span class="arrow" aria-hidden="true">↗</span></h3>
+            </a>
+          </li>
+          <li class="feature reveal" data-delay="120">
+            <a href="https://www.behance.net/gallery/203619797/Tibe-Exhibition-20210106-Exhibit-Design" target="_blank" rel="noopener noreferrer" draggable="false" data-cursor="查看" aria-label="Tibe Exhibition，展覽設計，2021.01.06，在 Behance 查看（另開新分頁）">
+              <div class="thumb clip"><span class="ph" aria-hidden="true">Tibe Exhibition</span><img src="https://mir-s3-cdn-cf.behance.net/projects/404/8382ff203619797.Y3JvcCwyMzgxLDE4NjIsMCww.jpg" srcset="https://mir-s3-cdn-cf.behance.net/projects/404/8382ff203619797.Y3JvcCwyMzgxLDE4NjIsMCww.jpg 404w, https://mir-s3-cdn-cf.behance.net/projects/808/8382ff203619797.Y3JvcCwyMzgxLDE4NjIsMCww.jpg 808w" sizes="(max-width: 760px) 92vw, 640px" alt="Tibe Exhibition 作品縮圖" width="404" height="323" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false" data-fallback="https://mir-s3-cdn-cf.behance.net/projects/404/8382ff203619797.Y3JvcCwyMzgxLDE4NjIsMCww.jpg"><span class="no" aria-hidden="true">06</span></div>
+              <div class="feature-meta label"><span>展覽設計</span><span>2021.01.06</span></div>
+              <h3>Tibe Exhibition<span class="arrow" aria-hidden="true">↗</span></h3>
+            </a>
+          </li>
+        </ol>
+
+        <div class="index reveal">
+          <div class="index-title"><h3 class="title" style="font-size:clamp(1.6rem,3vw,2.4rem)">更多作品</h3><span class="label">Index ・ 07 — 12</span></div>
+          <ul>
+          <li><a class="idx" href="https://www.behance.net/gallery/203534057/Video-Conference-Website-20200820-Web-Design" target="_blank" rel="noopener noreferrer" data-thumb="https://mir-s3-cdn-cf.behance.net/projects/404/d3b7eb203534057.Y3JvcCw1NzUzLDQ1MDAsMCww.jpg" aria-label="Video Conference Website，網站設計，2020，在 Behance 查看（另開新分頁）">
+            <span class="n">07</span><span class="t">Video Conference Website</span><span class="c">網站設計</span><span class="y">2020.08.20</span><span class="a" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="idx" href="https://www.behance.net/gallery/203528075/Publish-20200519-Web-Design" target="_blank" rel="noopener noreferrer" data-thumb="https://mir-s3-cdn-cf.behance.net/projects/404/6a24b3203528075.Y3JvcCw1NzUzLDQ1MDAsMCww.jpg" aria-label="Publish，網站設計，2020，在 Behance 查看（另開新分頁）">
+            <span class="n">08</span><span class="t">Publish</span><span class="c">網站設計</span><span class="y">2020.05.19</span><span class="a" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="idx" href="https://www.behance.net/gallery/203526273/Video-Conference-Website-20200409-Web-Design" target="_blank" rel="noopener noreferrer" data-thumb="https://mir-s3-cdn-cf.behance.net/projects/404/da0832203526273.Y3JvcCw1NzUzLDQ1MDAsMCww.jpg" aria-label="Video Conference Website，網站設計，2020，在 Behance 查看（另開新分頁）">
+            <span class="n">09</span><span class="t">Video Conference Website</span><span class="c">網站設計</span><span class="y">2020.04.09</span><span class="a" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="idx" href="https://www.behance.net/gallery/203444009/Linda-Lin-Official-Website-20200325-Web-Design" target="_blank" rel="noopener noreferrer" data-thumb="https://mir-s3-cdn-cf.behance.net/projects/404/f5c4eb203444009.Y3JvcCw1NzUzLDQ1MDAsMCww.jpg" aria-label="Linda Lin Official Website，網站設計，2020，在 Behance 查看（另開新分頁）">
+            <span class="n">10</span><span class="t">Linda Lin Official Website</span><span class="c">網站設計</span><span class="y">2020.03.25</span><span class="a" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="idx" href="https://www.behance.net/gallery/203432275/Linda-Lin-Process-20200324-Visual-Design" target="_blank" rel="noopener noreferrer" data-thumb="https://mir-s3-cdn-cf.behance.net/projects/404/85218d203432275.Y3JvcCwzMTcwLDI0ODAsMTY0LDA.jpg" aria-label="Linda Lin Process，視覺設計，2020，在 Behance 查看（另開新分頁）">
+            <span class="n">11</span><span class="t">Linda Lin Process</span><span class="c">視覺設計</span><span class="y">2020.03.24</span><span class="a" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="idx" href="https://www.behance.net/gallery/202551175/Publish-20191216-Web-Design" target="_blank" rel="noopener noreferrer" data-thumb="https://mir-s3-cdn-cf.behance.net/projects/404/c7916c202551175.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg" aria-label="Publish，網站設計，2019，在 Behance 查看（另開新分頁）">
+            <span class="n">12</span><span class="t">Publish</span><span class="c">網站設計</span><span class="y">2019.12.16</span><span class="a" aria-hidden="true">↗</span>
+          </a></li>
+          </ul>
+        </div>
+
+        <div class="works-foot">
+          <a class="btn is-red" href="https://www.behance.net/redr6" target="_blank" rel="noopener noreferrer" data-magnetic>前往 Behance 看全部<span class="visually-hidden">（另開新分頁）</span> <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 關於 ============ -->
+    <section class="section about" id="about">
+      <div class="wrap about-grid">
+        <aside class="profile-card reveal" data-tilt>
+          <div class="ph"><img src="images/profile.jpg" alt="" width="360" height="360" loading="lazy" decoding="async" /></div>
+          <div class="who"><h3>R.E.D. R</h3><p>UX/UI &amp; Product Designer ・ Taipei</p></div>
+          <div class="mini"><div><b>20</b><span>年設計經驗</span></div><div><b>12</b><span>件作品</span></div><div><b>7</b><span>類產業</span></div></div>
+        </aside>
+
+        <div class="about-copy">
+          <span class="eyebrow" data-n="02">About</span>
+          <h2 class="title" data-split>設計，是把複雜變清楚</h2>
+          <p class="about-lead reveal">我專注於 UX/UI 網站設計與視覺設計、企業識別與展覽設計。作品涵蓋教育平台、出版品網站、視訊會議網站、宣傳品與展覽等專案，習慣從使用情境出發，再讓視覺服務於內容。</p>
+
+          <div class="third reveal">
+            <h3>認識 R.E.D. R</h3>
+            <p>R.E.D. R 畢業於華梵大學美術系，累積約 20 年的設計經驗。職涯從印刷與色彩管理起步，扎實的底子讓他對版面、色彩與成品細節特別敏感。</p>
+            <p>之後他走進行銷與專案企劃的世界，在軟體服務業與藝文領域負責品牌行銷、社群經營與活動規劃，學會用商業角度理解設計，也懂得跟不同部門把事情談清楚。</p>
+            <p>近年，他把這些經驗帶回設計本業，擔任資深品牌設計師，並持續投入 UX/UI 與網站設計：研究需求、整理流程、做出原型，再用視覺把內容說清楚。</p>
+            <p>如果你正在找一位既懂設計、也理解專案與團隊節奏的夥伴，R.E.D. R 很樂意聊聊。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 經歷 ============ -->
+    <section class="section" id="experience">
+      <div class="wrap">
+        <div class="exp-head">
+          <header class="section-head">
+            <span class="eyebrow" data-n="03">Experience</span>
+            <h2 class="title" data-split>橫跨多個產業的設計歷程</h2>
+            <p class="lead reveal">為保護雇主資訊，以下以產業領域稱呼，不揭露公司名稱。</p>
+          </header>
+          <p class="exp-big" aria-label="約 20 年">20<small>Years</small></p>
+        </div>
+        <ol class="timeline">
+          <li class="job reveal">
+            <time>2025.07 – 2026.07<small>1 年 1 個月</small></time>
+            <div><h3>資深品牌設計師<small>視覺設計師</small></h3><p class="org">醫療器材製造業</p></div>
+            <p class="desc">負責企業識別（CIS）、色彩調配、內容行銷與各式視覺設計，帶領專案走向更成熟的品牌質感。</p>
+          </li>
+          <li class="job reveal">
+            <time>2017.10 – 2025.06<small>7 年 9 個月</small></time>
+            <div><h3>專案企劃<small>行銷企劃</small></h3><p class="org">全球商業網路／電腦軟體服務業</p></div>
+            <p class="desc">主責廣告企劃案與文案、社群媒體經營、行銷製作物規劃與執行，以及品牌行銷與網路活動，從創意發想到提案落地。</p>
+          </li>
+          <li class="job reveal">
+            <time>2012.08 – 2017.08<small>5 年 1 個月</small></time>
+            <div><h3>行政業務・網路行銷<small>行銷企劃</small></h3><p class="org">藝文服務業</p></div>
+            <p class="desc">推動品牌知名度、經營社群、負責銷售業務，並規劃與執行公關活動。</p>
+          </li>
+          <li class="job reveal">
+            <time>2010.06 – 2011.06<small>1 年 1 個月</small></time>
+            <div><h3>專業輸出圖・印刷技術人員</h3><p class="org">攝影沖印服務業</p></div>
+            <p class="desc">處理電腦印前設計、色彩調配、繪圖軟體操作與電腦排版。</p>
+          </li>
+          <li class="job reveal">
+            <time>2008.06 – 2009.06<small>1 年 1 個月</small></time>
+            <div><h3>專業輸出圖・印刷技術人員</h3><p class="org">印刷業</p></div>
+            <p class="desc">負責印前設計、色彩調配、排版與繪圖軟體操作，並處理多媒體影像。</p>
+          </li>
+          <li class="job reveal">
+            <time>2007.01 – 2007.09<small>品保 2 個月・產品印刷 3 個月</small></time>
+            <div><h3>品管工程師・產品印刷</h3><p class="org">電子零組件製造業</p></div>
+            <p class="desc">參與產品驗證與電子產品印刷上色，累積色彩與素材辨識的實務經驗。</p>
+          </li>
+          <li class="job reveal">
+            <time>2004.09 – 2008.06<small>在學期間</small></time>
+            <div><h3>設計人員<small>平面設計／美編</small></h3><p class="org">大專院校教育機構</p></div>
+            <p class="desc">製作海報與平面美工宣傳，處理電腦排版與美工，是設計職涯的起點。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 工作內容 ============ -->
+    <section class="section" id="scope" style="padding-block-start:0">
+      <div class="wrap">
+        <header class="section-head">
+          <span class="eyebrow" data-n="04">What I Do</span>
+          <h2 class="title" data-split>四種角色，具體的執行範圍</h2>
+        </header>
+        <div class="scope-grid">
+          <article class="role reveal" data-delay="0">
+            <span class="rn">01</span><h3>UX/UI 設計師</h3>
+            <ol><li><b>分析需求</b>研究 B2B SaaS 產品的市場趨勢與競品，規劃對公司有利的產品方向。</li><li><b>專案開發</b>與遠端開發團隊協作，負責產品功能規劃與 UI 設計。</li><li><b>官網迭代</b>進行使用者易用性測試與訪談，重新調整下一代官網的規劃與設計，讓操作更貼近使用者。</li></ol>
+          </article>
+          <article class="role reveal" data-delay="90">
+            <span class="rn">02</span><h3>平面設計／美編</h3>
+            <ol><li><b>平面文宣</b>設計製作平面文宣、海報與 DM。</li><li><b>包裝設計</b>規劃商品包裝的設計理念並提案、修改與執行。</li><li><b>企業識別</b>設計公司整體 CI（企業形象識別）。</li><li><b>編輯排版</b>期刊書籍的圖文編輯、圖稿與文案排版設計。</li><li><b>印刷流程</b>與印刷廠聯絡、估價、打樣與排版，並完成後置裁切。</li></ol>
+          </article>
+          <article class="role reveal" data-delay="180">
+            <span class="rn">03</span><h3>網頁設計師</h3>
+            <ol><li><b>視覺規範</b>設計與製作公司形象規範與網站視覺風格。</li><li><b>專案網頁</b>以各種軟體製作專案網頁，負責網頁程式的開發設計與修正更新。</li><li><b>跨部門協作</b>與業務、企劃、程式設計等人員協同執行專案，掌控時程及成本。</li><li><b>互動平台</b>設計並維護電子報與用戶端互動平台，協助產品企劃、文案編輯與行銷文件規劃。</li><li><b>網站維運</b>負責網站更新與管理，協調其他網頁設計師處理連結設計事項。</li></ol>
+          </article>
+          <article class="role reveal" data-delay="270">
+            <span class="rn">04</span><h3>商業設計</h3>
+            <ol><li><b>概念具體化</b>把設計概念變成插圖或商品包裝等成品。</li><li><b>產品調整</b>調整產品的設計外觀與實際功能。</li><li><b>跨單位評估</b>與工程師、市調師、製程部門、銷售等共同評估產品概念與生產可行性。</li><li><b>成本掌握</b>瞭解生產材料與方法，估計精確的生產成本。</li><li><b>視覺策略</b>規劃企業視覺形象與視覺創意策略。</li></ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 領域（跑馬燈列） ============ -->
+    <section class="domains" aria-label="產業、設計領域、工具與方法">
+      <div>
+        <div class="domain-row"><p class="label">產業領域</p><div class="dm"><div class="dm-track" style="--dur:46s" aria-hidden="true"><span>醫療器材製造</span><span>軟體服務</span><span>藝文服務</span><span>攝影沖印</span><span>印刷</span><span>電子零組件</span><span>教育</span><span>醫療器材製造</span><span>軟體服務</span><span>藝文服務</span><span>攝影沖印</span><span>印刷</span><span>電子零組件</span><span>教育</span></div><ul class="visually-hidden"><li>醫療器材製造</li><li>軟體服務</li><li>藝文服務</li><li>攝影沖印</li><li>印刷</li><li>電子零組件</li><li>教育</li></ul></div></div>
+        <div class="domain-row"><p class="label">設計領域</p><div class="dm"><div class="dm-track rev" style="--dur:52s" aria-hidden="true"><span>UX 使用者體驗</span><span>UI 介面設計</span><span>網站設計</span><span>企業識別</span><span>展覽設計</span><span>平面設計</span><span>插畫</span><span>包裝設計</span><span>UX 使用者體驗</span><span>UI 介面設計</span><span>網站設計</span><span>企業識別</span><span>展覽設計</span><span>平面設計</span><span>插畫</span><span>包裝設計</span></div><ul class="visually-hidden"><li>UX 使用者體驗</li><li>UI 介面設計</li><li>網站設計</li><li>企業識別</li><li>展覽設計</li><li>平面設計</li><li>插畫</li><li>包裝設計</li></ul></div></div>
+        <div class="domain-row"><p class="label">常用工具</p><div class="dm"><div class="dm-track" style="--dur:40s" aria-hidden="true"><span>Figma</span><span>Sketch</span><span>Photoshop</span><span>Illustrator</span><span>InDesign</span><span>影片剪輯</span><span>3D 模擬</span><span>Figma</span><span>Sketch</span><span>Photoshop</span><span>Illustrator</span><span>InDesign</span><span>影片剪輯</span><span>3D 模擬</span></div><ul class="visually-hidden"><li>Figma</li><li>Sketch</li><li>Photoshop</li><li>Illustrator</li><li>InDesign</li><li>影片剪輯</li><li>3D 模擬</li></ul></div></div>
+        <div class="domain-row"><p class="label">設計方法</p><div class="dm"><div class="dm-track rev" style="--dur:48s" aria-hidden="true"><span>User Journey</span><span>Persona</span><span>Wireframe</span><span>Mockup</span><span>Prototype</span><span>易用性測試</span><span>RWD 跨裝置</span><span>User Journey</span><span>Persona</span><span>Wireframe</span><span>Mockup</span><span>Prototype</span><span>易用性測試</span><span>RWD 跨裝置</span></div><ul class="visually-hidden"><li>User Journey</li><li>Persona</li><li>Wireframe</li><li>Mockup</li><li>Prototype</li><li>易用性測試</li><li>RWD 跨裝置</li></ul></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 資料 ============ -->
+    <section class="section" id="info">
+      <div class="wrap">
+        <header class="section-head">
+          <span class="eyebrow" data-n="05">Details</span>
+          <h2 class="title" data-split>學歷、語言與合作條件</h2>
+        </header>
+        <div class="info-grid">
+          <article class="info-col reveal">
+            <h3>學歷</h3>
+            <dl class="kv">
+              <div><dt>私立華梵大學</dt><dd>美術系　大學畢業<br /><span>2004.09 – 2008.06</span></dd></div>
+              <div><dt>高中</dt><dd>普通班　畢業<br /><span>2001 – 2004</span></dd></div>
+            </dl>
+          </article>
+          <article class="info-col reveal" data-delay="80">
+            <h3>語言</h3>
+            <dl class="kv">
+              <div><dt>中文</dt><dd>聽說讀寫　精通</dd></div>
+              <div><dt>英文</dt><dd>聽說讀寫　略懂</dd></div>
+              <div><dt>台語</dt><dd>略懂</dd></div>
+            </dl>
+          </article>
+          <article class="info-col reveal" data-delay="160">
+            <h3>溝通方式</h3>
+            <p>聽覺障礙（重度），配戴助聽器。可面對面正常交談，無法接聽電話，希望透過 Email 聯繫。</p>
+          </article>
+          <article class="info-col wide reveal">
+            <h3>求職與接案條件</h3>
+            <dl class="kv cols">
+              <div><dt>合作型態</dt><dd>自由接案、全職皆可</dd></div>
+              <div><dt>可上班日</dt><dd>錄取後隨時可上班</dd></div>
+              <div><dt>上班時段</dt><dd>日班、可配合輪班</dd></div>
+              <div><dt>希望待遇</dt><dd>面議</dd></div>
+              <div><dt>地點</dt><dd>台北市、新北市；對遠端工作有意願</dd></div>
+              <div><dt>希望職稱</dt><dd>UX/UI 設計師、視覺多媒體設計、平面設計／美編、網頁設計師、商業設計</dd></div>
+              <div><dt>希望產業</dt><dd>一般服務業、電子資訊／軟體／半導體相關、藝文相關</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 聯絡（紅色）＋ 頁尾 ============ -->
+    <section class="on-red contact" id="contact">
+      <div class="wrap">
+        <span class="eyebrow" data-n="06">Open for projects</span>
+        <h2 class="contact-title" data-split>有想法？<br /><em>一起聊聊吧。</em></h2>
+        <p class="status"><span class="status-dot" aria-hidden="true"></span><span>Available ・ 自由接案、全職皆可</span></p>
+        <p class="contact-lead" style="margin-block-start:28px">不論是專案接案，還是長期加入團隊，都歡迎寄信給 R.E.D. R，他會盡快回覆你。</p>
+        <div class="contact-actions">
+          <a class="btn is-white" href="mailto:red3vincent@gmail.com?subject=%E5%90%88%E4%BD%9C%E9%82%80%E7%B4%84" data-magnetic>Email 聯絡我 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="btn is-line-white" href="https://www.behance.net/redr6" target="_blank" rel="noopener noreferrer" data-magnetic>Behance 作品集<span class="visually-hidden">（另開新分頁）</span> <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <p class="contact-note">因聽力障礙，無法接聽電話，感謝您的理解。</p>
+
+        <footer class="foot">
+          <div class="copy">© <span id="year">2026</span> R.E.D. R. All rights reserved.<br />UX/UI × Product × Brand ・ Taipei / New Taipei</div>
+          <nav aria-label="頁尾導覽"><h4>Explore</h4><ul><li><a href="#works">Works</a></li><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li></ul></nav>
+          <div><h4>Connect</h4><ul><li><a href="https://www.behance.net/redr6" target="_blank" rel="noopener noreferrer">Behance ↗</a></li><li><a href="mailto:red3vincent@gmail.com?subject=%E5%90%88%E4%BD%9C%E9%82%80%E7%B4%84">Email 聯絡</a></li></ul></div>
+          <a class="top" href="#top" aria-label="回到頁首">↑</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

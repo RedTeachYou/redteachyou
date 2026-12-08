@@ -1,0 +1,143 @@
+/* =========================================================
+   base.css — 007 設計基礎：高級商業風（暖白底、墨色字、深紅點綴）
+   字體：標題 Noto Serif TC；內文 Noto Sans TC；標籤 DM Sans；英文強調 Cormorant Garamond 斜體
+========================================================= */
+@layer reset, tokens, base, components, page;
+
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  img, svg { display: block; max-inline-size: 100%; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+  ul, ol { padding: 0; list-style: none; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+}
+
+@layer tokens {
+  :root {
+    color-scheme: light;
+
+    --bg:       #faf8f4;
+    --bg-2:     #f1ede5;
+    --paper:    #ffffff;
+    --ink:      #14110f;
+    --ink-2:    #3b3631;
+    --muted:    #6f685f;
+    --line:     #e2dcd1;
+    --line-strong: #14110f;
+
+    --red:        #b5121b;
+    --red-bright: #d7150f;
+    --red-soft:   #f6e4e2;
+    --ok:         #1f9d55;
+
+    --serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+    --sans:  "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    --label: "DM Sans", "Noto Sans TC", system-ui, sans-serif;
+    --italic: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
+
+    --container: 1320px;
+    --gutter: clamp(20px, 4.4vw, 64px);
+    --header-h: 76px;
+    --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --intro-delay: 0.15s;
+  }
+  .has-intro { --intro-delay: 1.65s; }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 8px); }
+  html.is-locked { overflow: hidden; }
+
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 1rem; line-height: 1.85;
+    -webkit-font-smoothing: antialiased; overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 { font-family: var(--serif); font-weight: 700; line-height: 1.18; letter-spacing: -0.01em; }
+  em { font-style: normal; }
+  ::selection { background: var(--red); color: #fff; }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 4px; border-radius: 4px; }
+
+  .wrap { inline-size: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+
+  .visually-hidden {
+    position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: fixed; inset-block-start: -80px; inset-inline-start: 16px; z-index: 6000; padding: 10px 18px;
+    background: var(--ink); color: #fff; border-radius: 6px; transition: inset-block-start 0.2s ease;
+    &:focus { inset-block-start: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  }
+}
+
+@layer components {
+
+  /* 小標籤（DM Sans 大寫、寬字距） */
+  .label { font-family: var(--label); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 14px; font-family: var(--label); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red);
+    &::before { content: attr(data-n); font-variant-numeric: tabular-nums; }
+    &::after { content: ""; inline-size: 44px; block-size: 1px; background: currentColor; }
+  }
+  .on-red .eyebrow { color: #fff; }
+
+  .accent { font-family: var(--italic); font-style: italic; font-weight: 500; color: var(--red); letter-spacing: 0; }
+
+  /* 按鈕：由下往上的填色動畫 + 磁吸（JS 寫入 --mx / --my） */
+  .btn {
+    --fill: var(--ink); --fg: var(--paper); --bd: var(--ink);
+    position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    min-block-size: 56px; padding: 0.7em 2em; border: 1px solid var(--bd); border-radius: 999px;
+    background: var(--bg-btn, transparent); color: var(--c, var(--ink)); font-weight: 700; font-size: 0.98rem; line-height: 1.2; letter-spacing: 0.04em;
+    translate: var(--mx, 0) var(--my, 0); transition: color 0.4s var(--ease), border-color 0.4s var(--ease), translate 0.5s var(--ease-out);
+    &::before { content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; background: var(--fill); translate: 0 101%; transition: translate 0.55s var(--ease-out); }
+    .arrow { transition: translate 0.4s var(--ease-out); }
+
+    &.is-solid { --bg-btn: var(--ink); --c: #fff; --fill: var(--red); --bd: var(--ink); }
+    &.is-red { --bg-btn: var(--red); --c: #fff; --fill: var(--ink); --bd: var(--red); }
+    &.is-white { --bg-btn: #fff; --c: var(--red); --fill: var(--ink); --bd: #fff; }
+    &.is-line-white { --bg-btn: transparent; --c: #fff; --fill: #fff; --bd: rgb(255 255 255 / 0.7); }
+
+    @media (hover: hover) {
+      &:hover::before { translate: 0 0; }
+      &:hover .arrow { translate: 4px -4px; }
+      &:not(.is-solid):not(.is-red):not(.is-white):not(.is-line-white):hover { color: #fff; }
+      &.is-white:hover { color: #fff; }
+      &.is-line-white:hover { color: var(--red); border-color: #fff; }
+    }
+  }
+
+  .link {
+    display: inline-flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: 0.04em;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-block-end: 4px;
+    transition: background-size 0.5s var(--ease-out), color 0.3s ease;
+    @media (hover: hover) { &:hover { background-size: 0 1px; background-position: 100% 100%; color: var(--red); } }
+  }
+
+  .status {
+    display: inline-flex; align-items: center; gap: 12px; padding: 8px 20px 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper);
+    font-size: 0.92rem; font-weight: 700; letter-spacing: 0.04em;
+  }
+  .status-dot { position: relative; inline-size: 9px; block-size: 9px; border-radius: 50%; background: var(--ok);
+    &::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--ok); animation: breathe 2.2s ease-out infinite; } }
+  @keyframes breathe { from { transform: scale(1); opacity: 0.6; } to { transform: scale(3.4); opacity: 0; } }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { padding: 4px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font-size: 0.86rem; font-weight: 500; }
+
+  /* 文字逐字／逐詞升起（JS 分割後才啟用，沒有 JS 也能正常顯示） */
+  .is-split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-block: 0.12em; margin-block: -0.12em; }
+  .is-split .w > span { display: inline-block; translate: 0 112%; transition: translate 1.1s var(--ease-out); transition-delay: calc(var(--i, 0) * 45ms + var(--base, 0s)); }
+  .is-split.is-in .w > span { translate: 0 0; }
+}
